@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GT desktop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="desktop">      
+        <div class="taskbar">
+    <button id="startButton">start</button>
+
+    <div class="app-icons">
+        <button id="filesbutton">
+            <img class="app-icon" src="files.svg">
+        </button>
+
+        <button id="settingsbutton">
+            <img class="app-icon" src="settings.svg">
+        </button>
+
+        <button id="testButton">
+            Test App
+        </button>
+
+        <button id="browserbutton">
+            <img class="app-icon" src="browser.svg">
+        </button>
+    </div>
+    <p id="systemClock"></p>
+
+</div>
+<div class="app-window" id="settingsWindow">
+
+    <div class="window-titlebar">
+
+        <div class="window-controls">
+            <button id="closeSettings">x</button>
+            <button id="minimizeSettings">-</button>
+            <button id="maximizeSettings">□</button>
+        </div>
+        
+        <h2>Settings</h2>
+
+    </div>
+
+    <div class="window-content">
+        <p>Welcome to settings</p>
+    </div>
+
+    <div class="resize-handle resize-se"></div>
+    <div class="resize-n"></div>
+    <div class="resize-s"></div>
+    <div class="resize-e"></div>
+    <div class="resize-w"></div>
+    <div class="resize-ne"></div>
+    <div class="resize-nw"></div>
+    <div class="resize-sw"></div>
+</div>
+
+<div class="app-window" id="testWindow">
+
+        <div class="window-titlebar">
+
+            <div class="window-controls">
+            <button id="closeTest">x</button>
+            <button id="minimizeTest">-</button>
+            <button id="maximizeTest">□</button>
+        </div>
+
+        <h2>Test App</h2>
+    </div>
+
+    <div class="window-content">
+        <p>Hello from Test App!</p>
+    </div>
+
+    <div class="resize-handle resize-se"></div>
+    <div class="resize-n"></div>
+    <div class="resize-s"></div>
+    <div class="resize-e"></div>
+    <div class="resize-w"></div>
+    <div class="resize-ne"></div>
+    <div class="resize-nw"></div>
+    <div class="resize-sw"></div>
+
+</div>
+
+<div id="startMenu" class="start-menu">
+        <h1>Apps</h1>
+        <h2>Settings</h2>
+        <h3>Files</h3>
+    </div>
+
+    <h1>Welcome to GT desktop</h1>
+    <p>Your workspace. Your rule.</p>
+
+</main>    
+
+<script src="script.js?v=3"></script>
+</body>
+</html>
+

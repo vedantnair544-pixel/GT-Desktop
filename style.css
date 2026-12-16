@@ -1,0 +1,347 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0e2348, #101827, #17243a);
+    color: white;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 12x;
+}
+
+.desktop {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.desktop h1{
+    font-size: 42px;
+}
+
+.desktop p{
+    font-size: 18px;
+    color: #cbd5e1;
+}
+
+.start-menu{
+    display: none; 
+    position: absolute;
+    bottom: 100px; left: 20px;
+    background: #080b10;
+    padding: 20px;
+    border-radius: 12px;
+
+    width: 280px;
+    min-height: 280px;
+    border: 1px solid #263449;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+    z-index: 10;
+}
+
+.start-menu.open{
+    display: block;
+}
+
+.start-menu h1, .start-menu h2, .start-menu h3{
+    color: #e2e8f0;
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 12px;
+
+    text-align: left;
+    margin-bottom: 14px;
+    font-family: Arial, sans-serif;
+}
+
+.taskbar{
+    position: fixed;
+    bottom: 20px;
+    left: 40px;
+    width: calc(100% - 80px);
+    height: 70px;
+    z-index: 20;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0 20px;
+    gap: 12px;
+    background: rgba(8, 11, 16, 0.85);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid #263449;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+.taskbar button{
+    padding: 10px 18px;
+    border-radius: 8px;
+    background: rgba(8, 11, 16, 0.85);
+    border-top: 1px solid #263449;
+}
+
+#systemClock{
+    margin-left: auto;
+}
+
+.app-icon{
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    display: block;
+}
+
+.app-icons{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.app-icons button{
+    width: auto;
+    padding: 0 8px;
+    height: 45px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+
+    color: white;
+    font-size: 12px;
+    white-space: nowrap;
+    transition: 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.app-icons button{
+    position: relative;
+}
+
+.app-icons button::after{
+    content: "";
+    position: absolute;
+    bottom: -7px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    display: none;
+}
+
+.app-icons button.app-running::after{
+    display: block;
+    background: #8aa4c8;
+}
+
+.app-icons button.app-active::after{
+    display: block;
+    width: 14px;
+    background: white;
+}
+
+.app-icon button:hover{
+    background: #263449;
+}
+
+.app-window{
+    display: none;
+    width: 500px;
+    height: 350px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    background: #182438;
+    border: 1px solid #3b465a;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.app-window.open{
+    display: block;
+}
+
+.window-titlebar{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 45px;
+    padding: 0 15px;
+    background: #202e42;
+
+    cursor: grab;
+    user-select: none;
+}
+
+.window-titlebar h2{
+    margin: 0;
+    font-size: 16px;
+    color: white;
+}
+
+.window-content{
+    padding: 20px;
+    color: white;
+}
+
+.window-controls{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.window-controls button{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8px;
+    line-height: 1;
+    
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: none;
+    padding: 0%;
+    cursor: pointer;
+}
+
+#closeSettings{
+    background: #ff5f57;
+}
+
+#minimizeSettings{
+    background: #febc2e;
+}
+
+#maximizeSettings{
+    background: #28c840;
+}
+
+.app-window.minimized{
+    display: none;
+}
+
+.app-window.maximized{
+    width: 100%;
+    height: calc(100% - 60px);
+    top: 0;
+    left: 0;
+    transform: none;
+}
+
+.resize-handle{
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    right: 0;
+    bottom: 0;
+    cursor: nwse-resize;
+}
+
+.resize-n{
+    position: absolute;
+    top: 0;
+    left: 16px;
+    right: 16px;
+    height: 6px;
+    cursor: ns-resize;
+}
+
+.resize-s{
+    position: absolute;
+    bottom: 0;
+    left: 16px;
+    right: 16px;
+    height: 6px;
+    cursor: ns-resize;
+}
+
+.resize-w{
+    position: absolute;
+    left: 0;
+    top: 16px;
+    bottom: 16px;
+    width: 6px;
+    cursor: ew-resize;
+}
+
+.resize-e{
+    position: absolute;
+    right: 0;
+    top: 16px;
+    bottom: 16px;
+    width: 6px;
+    cursor: ew-resize;
+}
+
+.resize-nw{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 16px;
+    height: 16px;
+    cursor: nwse-resize;
+}
+
+.resize-ne{
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 16px;
+    height: 16px;
+    cursor: nesw-resize;
+}
+
+.resize-sw{
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 16px;
+    height: 16px;
+    cursor: nesw-resize;
+}
+
+.resize-se{
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 16px;
+    height: 16px;
+    cursor: nwse-resize;
+}
+
+#debugPanel{
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 280px;
+    height: 180px;
+    background: #101827;
+    color: #00ff9d;
+    border: 1px solid #3b465a;
+    border-radius: 10px;
+    padding: 12px;
+    z-index: 9999;
+    overflow-y: auto;
+    font-family: monospace;
+}
+
+#debugOutput{
+    font-size: 12px;
+}
