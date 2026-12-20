@@ -4,6 +4,7 @@ const systemClock = document.getElementById("systemClock");
 
 const settingsbutton = document.getElementById("settingsbutton");
 const testButton = document.getElementById("testButton");
+const filesButton = document.getElementById("filesButton");
 
 const settingsWindow = document.getElementById("settingsWindow");
 const testWindow = document.getElementById("testWindow");
@@ -19,6 +20,431 @@ const maximizeTest = document.getElementById("maximizeTest");
 
 const desktop = document.querySelector(".desktop");
 const taskbar = document.querySelector(".taskbar");
+
+const appWindows = document.querySelectorAll(".app-window");
+
+const filesWindow = document.getElementById("filesWindow");
+const closeFiles = document.getElementById("closeFiles");
+
+const minimizeFiles = document.getElementById("minimizeFiles");
+const maximizeFiles = document.getElementById("maximizeFiles");
+
+const folderLocations = document.querySelectorAll(".folder-location");
+const currentLocation = document.getElementById("currentLocation");
+
+const newFolderButton = document.getElementById("newFolderButton");
+const renameFolderButton = document.getElementById("renameFolderButton");
+const deleteFolderButton = document.getElementById("deleteFolderButton");
+
+let currentFiles = "Home";
+let filesHistory = ["Home"];
+let historyIndex = 0;
+
+let selectedFolder = null;
+
+const filesData = {
+    Home: ["Documents", "Pictures", "Downloads", "Projects"],
+    Desktop: ["My Project"],
+    Documents: ["School", "Work"],
+    Downloads: ["Setup Files"],
+    Pictures: ["Wallpapers"],
+    Projects: ["GT Desktop"],
+
+    School: [],
+    Work: [],
+    "Setup Files": [],
+    Wallpapers: [],
+    "GT Desktop": []
+};
+
+const filesGrid = document.getElementById("filesGrid");
+const filesSearch = document.getElementById("filesSearch");
+
+const gridViewButton = document.getElementById("gridViewButton");
+const listViewButton = document.getElementById("listViewButton");
+
+function renderFiles(location, foldersToRender = null) {
+    filesGrid.innerHTML = "";
+
+    const folders = foldersToRender ?? filesData[location];
+    selectedFolder = null;
+
+    if (folders.length === 0) {
+        const message = document.createElement("p");
+
+        message.textContent = "No folders found.";
+
+        filesGrid.appendChild(message);
+        return;
+    }
+
+    folders.forEach(function(folderName) {
+        const folder = document.createElement("div");
+        folder.className = "file-item";
+        folder.dataset.name = folderName;
+
+        const iconContainer = document.createElement("div");
+        iconContainer.className = "file-icon";
+
+        const icon = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "svg"
+        );
+
+        icon.classList.add("folder-svg");
+
+        const use = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "use"
+        );
+
+        use.setAttribute("href", "#folderIcon");
+
+        icon.appendChild(use);
+        iconContainer.appendChild(icon);
+
+        const label = document.createElement("p");
+        label.textContent = folderName;
+
+        folder.appendChild(iconContainer);
+        folder.append(label);
+
+        if (foldersToRender !== null) {
+
+            const parentFolder = Object.keys(filesData).find(function(parentName) {
+                return filesData[parentName].includes(folderName);
+            });
+
+            const location = document.createElement("small");
+
+            location.textContent = parentFolder || "Root folder";
+
+            folder.appendChild(location);
+        }
+
+        folder.addEventListener("click", function() {
+            document.querySelectorAll(".file-item").forEach(function(item) {
+                item.classList.remove("selected");
+            });
+
+            folder.classList.add("selected");
+            selectedFolder = folderName;
+        });
+
+        folder.addEventListener("dblclick", function() {
+
+            const parentFolder = Object.keys(filesData).find(function(parentName) {
+                return filesData[parentName].includes(folderName);
+            });
+
+            if (!parentFolder && folderName !== "Home") {
+                alert("Parent folder not found.");
+                return;
+            }
+
+            filesHistory = filesHistory.slice(0, historyIndex + 1);
+            filesHistory.push(folderName);
+
+            historyIndex = filesHistory.length - 1;
+
+            if (folderName !== "Home") {
+                filesHistory.push(parentFolder);
+                filesHistory.push(folderName);
+                historyIndex = filesHistory.length - 1;
+            }
+
+            currentFiles = folderName;
+
+            filesSearch.value = "";
+
+            currentLocation.textContent = currentFiles;
+
+            renderFiles(currentFiles);
+            updateHistoryButtons();
+        });
+
+        filesGrid.appendChild(folder);
+
+    });
+
+}
+
+gridViewButton.addEventListener("click", function() {
+    filesGrid.classList.remove("list-view");
+
+    gridViewButton.classList.add("active-view");
+    listViewButton.classList.remove("active-view");
+});
+
+listViewButton.addEventListener("click", function() {
+    filesGrid.classList.add("list-view");
+
+    listViewButton.classList.add("active-view");
+    gridViewButton.classList.remove("active-view");
+});    
+
+gridViewButton.classList.add("active-view");
+
+newFolderButton.addEventListener("click", function() {
+    const folderName = prompt("Enter folder name:");
+
+    if (!folderName) {
+        return;
+    }
+    
+    const cleanName = folderName.trim();
+
+    if (cleanName === "") {
+        return;
+    }
+
+    const folderExists = Object.keys(filesData).some(function(name) {
+        return name.toLowerCase() === cleanName.toLocaleLowerCase();
+    });
+
+    if (folderExists) {
+        alert("A folder with this name already exists.");
+        return;
+    }
+
+    filesData[currentFiles].push(cleanName);
+    filesData[cleanName] = [];
+
+    const searchText = filesSearch.value.trim();
+
+    if (searchText === "") {
+        renderFiles(currentFiles);
+        return;
+    }
+
+    const query = searchText.toLowerCase();
+
+    const allFolders = [
+        ...new Set([
+            ...Object.keys(filesData),
+            ...Object.values(filesData).flat()
+        ])
+    ];
+
+    const matchingFolders = allFolders.filter(function(folderName) {
+        return folderName.toLowerCase().includes(query);
+    });
+
+    renderFiles(currentFiles, matchingFolders);
+
+});
+
+renameFolderButton.addEventListener("click", function() {
+    if (!selectedFolder) {
+        alert("Please select a folder first.");
+        return;
+    }
+
+    const newName = prompt("Enter the new folder name:", selectedFolder);
+
+    if (!newName) {
+        return;
+    }
+
+    const cleanName = newName.trim();
+
+    if (cleanName === "") {
+        return;
+    }
+
+    const folderExists = Object.keys(filesData).some(function(name) {
+        return name.toLowerCase() === cleanName.toLowerCase();
+    });
+
+    if (folderExists) {
+        alert("A folder with this name already exists.");
+        return;
+    }
+
+    const oldName = selectedFolder;
+
+    const parentFolder = Object.keys(filesData).find(function(parentName) {
+        return filesData[parentName].includes(oldName);
+    });
+
+    const folderIndex = filesData[parentFolder].indexOf(oldName);
+    
+    filesData[parentFolder][folderIndex] = cleanName;
+    filesData[cleanName] = filesData[oldName];
+
+    delete filesData[oldName];
+
+    const searchText = filesSearch.value.trim();
+
+    if (searchText === "") {
+        renderFiles(currentFiles);
+        return;
+    }
+
+    const query = searchText.toLowerCase();
+
+    const allFolders = [
+        ...new Set([
+            ...Object.keys(filesData),
+            ...Object.values(filesData).flat()
+        ])
+    ];
+
+    const matchingFolders = allFolders.filter(function(folderName) {
+        return folderName.toLowerCase().includes(query);
+    });
+
+    renderFiles(currentFiles, matchingFolders);
+
+});
+
+function deleteFolderContents(folderName) {
+    const children = filesData[folderName];
+
+    if (children) {
+        children.forEach(function(child) {
+            deleteFolderContents(child);
+        });
+
+        delete filesData[folderName];
+    }
+}
+
+deleteFolderButton.addEventListener("click", function() {
+
+    if (!selectedFolder) {
+        alert("Please select a folder first.");
+        return;
+    }
+
+    const confirmed = confirm(
+        `Are you sure you want to delete "${selectedFolder}" and its contents?`
+    );
+
+    if (!confirmed) return;
+
+    const parentFolder = Object.keys(filesData).find(function(parentName) {
+        return filesData[parentName].includes(selectedFolder);
+    });
+
+    if (!parentFolder) {
+        alert("This folder cannot be deleted.");
+        return;
+    }
+
+    const folderIndex = filesData[parentFolder].indexOf(selectedFolder);
+
+    if (folderIndex === -1) return;
+
+    filesData[parentFolder].splice(folderIndex, 1);
+
+    deleteFolderContents(selectedFolder);
+
+    selectedFolder = null;
+
+    const searchText = filesSearch.value.trim();
+
+    if (searchText === "") {
+        renderFiles(currentFiles);
+        return;
+    }
+
+    const query = searchText.toLowerCase();
+
+    const allFolders = [
+        ...new Set ([
+            ...Object.keys(filesData),
+            ...Object.values(filesData).flat()
+        ])
+    ];
+
+    const matchingFolders = allFolders.filter(function(folderName) {
+        return folderName.toLowerCase().includes(query);
+    });
+
+    renderFiles(currentFiles, matchingFolders);
+    
+});
+
+filesSearch.addEventListener("input", function() {
+    const query = filesSearch.value.trim().toLowerCase();
+
+    if (query === "") {
+        renderFiles(currentFiles);
+        return;
+    }
+
+    const allFolders = [
+        ...new Set([
+            ...Object.keys(filesData),
+            ...Object.values(filesData).flat()
+        ])
+    ];
+
+    const matchingFolders = allFolders.filter(function(folderName) {
+        return folderName.toLowerCase().includes(query);
+    });
+
+    renderFiles(currentFiles, matchingFolders);
+});
+
+folderLocations.forEach(function(button) {
+    button.addEventListener("click", function() {
+
+        const selectedFolder = button.dataset.location;
+
+        if (selectedFolder === currentFiles) return;
+
+        filesHistory = filesHistory.slice(0, historyIndex + 1);
+
+        filesHistory.push(selectedFolder);
+        historyIndex++;
+
+        currentFiles = selectedFolder;
+
+        currentLocation.textContent = currentFiles;
+
+        renderFiles(currentFiles);
+        updateHistoryButtons();
+    });
+});
+
+const backButton = document.getElementById("backButton");
+const forwardButton = document.getElementById("forwardButton");
+
+function updateHistoryButtons() {
+    backButton.disabled = historyIndex === 0;
+
+    forwardButton.disabled = historyIndex === filesHistory.length - 1;
+}
+
+backButton.addEventListener("click", function() {
+    if (historyIndex > 0) {
+        historyIndex--;
+
+        currentFiles = filesHistory[historyIndex];
+        currentLocation.textContent = currentFiles;
+
+        renderFiles(currentFiles);
+        updateHistoryButtons();
+    }
+});
+
+forwardButton.addEventListener("click", function() {
+    if (historyIndex < filesHistory.length - 1) {
+        historyIndex++;
+
+        currentFiles = filesHistory[historyIndex];
+        currentLocation.textContent = currentFiles;
+
+        renderFiles(currentFiles);
+        updateHistoryButtons();
+    }
+});
+
+updateHistoryButtons();
+
+renderFiles("Home");
 
 let highestZIndex = 10;
 
@@ -44,6 +470,10 @@ function updateActiveWindow() {
         {
             window: testWindow,
             button: testButton
+        },
+        {
+            window: filesWindow,
+            button: filesButton
         }
     ].filter(function(app) {
         return app.window.classList.contains("open") &&
@@ -78,6 +508,16 @@ startButton.addEventListener("click", function() {
     startMenu.classList.toggle("open");
 });
 
+function updateTaskbarVisibility() {
+    const hasMaximizedWindow = document.querySelector(
+        ".app-window.open.maximized:not(.minimized)"
+    )  !== null;
+
+    desktop.classList.toggle(
+        "has-maximized-window",
+        hasMaximizedWindow
+    );
+}
 
 // OPEN APPLICATIONS
 
@@ -90,6 +530,8 @@ function openApplication(windowElement, taskbarButton) {
 
     taskbarButton.classList.add("app-running");
     setActiveTaskbarButton(taskbarButton);
+
+    updateTaskbarVisibility();
 }
 
 settingsbutton.addEventListener("click", function() {
@@ -100,6 +542,10 @@ testButton.addEventListener("click", function() {
     openApplication(testWindow, testButton);
 });
 
+filesButton.addEventListener("click", function() {
+    openApplication(filesWindow, filesButton);
+})
+
 
 // CLOSE APPLICATIONS
 
@@ -109,6 +555,7 @@ function closeApplication(windowElement, taskbarButton) {
     taskbarButton.classList.remove("app-running", "app-active");
 
     updateActiveWindow();
+    updateTaskbarVisibility();
 }
 
 closeSettings.addEventListener("click", function() {
@@ -119,12 +566,17 @@ closeTest.addEventListener("click", function() {
     closeApplication(testWindow, testButton);
 });
 
+closeFiles.addEventListener("click", function() {
+    closeApplication(filesWindow, filesButton);
+});
 
 // MINIMIZE APPLICATIONS
 
 function minimizeApplication(windowElement) {
     windowElement.classList.add("minimized");
     updateActiveWindow();
+
+    updateTaskbarVisibility();
 }
 
 minimizeSettings.addEventListener("click", function() {
@@ -135,17 +587,51 @@ minimizeTest.addEventListener("click", function() {
     minimizeApplication(testWindow);
 });
 
+minimizeFiles.addEventListener("click", function() {
+    minimizeApplication(filesWindow);
+})
+
 
 // MAXIMIZE APPLICATIONS
 
 maximizeSettings.onclick = () => {
-    settingsWindow.classList.toggle("maximized");
+    maximizeApplication(settingsWindow);
 };
 
 maximizeTest.onclick = () => {
-    testWindow.classList.toggle("maximized");
+    maximizeApplication(testWindow);
 };
 
+maximizeFiles.onclick = () => {
+    maximizeApplication(filesWindow);
+};
+
+function maximizeApplication(windowElement) {
+    
+    if (!windowElement.classList.contains("maximized")) {
+
+        windowElement.dataset.previousWidth = windowElement.style.width;
+        windowElement.dataset.previousHeight = windowElement.style.height;
+        windowElement.dataset.previousTop = windowElement.style.top;
+        windowElement.dataset.previousLeft = windowElement.style.left;
+        windowElement.dataset.previousTransform = windowElement.style.transform;
+
+        windowElement.classList.add("maximized");
+    
+    } else {
+
+        windowElement.classList.remove("maximized");
+
+        windowElement.style.width = windowElement.dataset.previousWidth;
+        windowElement.style.height = windowElement.dataset.previousHeight;
+        windowElement.style.top = windowElement.dataset.previousTop;
+        windowElement.style.left = windowElement.dataset.previousLeft;
+        windowElement.style.transform = windowElement.dataset.previousTransform
+    }
+
+      updateTaskbarVisibility();
+
+}
 
 // REUSABLE WINDOW MANAGEMENT
 
@@ -415,5 +901,20 @@ function makeWindowDraggableAndResizable(windowElement, taskbarButton) {
 
 // INITIALIZE WINDOW MANAGEMENT
 
-makeWindowDraggableAndResizable(settingsWindow, settingsbutton);
-makeWindowDraggableAndResizable(testWindow, testButton);
+const taskbarButtons = {
+    settingsWindow: settingsbutton,
+    testWindow: testButton,
+    filesWindow: filesButton
+};
+
+appWindows.forEach(function(windowElement) {
+
+    const taskbarButton = taskbarButtons[windowElement.id];
+
+    if (taskbarButton) {
+        makeWindowDraggableAndResizable(
+            windowElement,
+            taskbarButton
+        );
+    }
+}); 

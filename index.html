@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="/manifest.json">
     <title>GT desktop</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -10,96 +13,183 @@
 
     <main class="desktop">      
         <div class="taskbar">
-    <button id="startButton">start</button>
+            <button id="startButton">start</button>
 
-    <div class="app-icons">
-        <button id="filesbutton">
-            <img class="app-icon" src="files.svg">
-        </button>
+            <div class="app-icons">
+                <button id="filesButton">
+                    <img class="app-icon" src="files.svg">
+                </button>
 
-        <button id="settingsbutton">
-            <img class="app-icon" src="settings.svg">
-        </button>
+                <button id="settingsbutton">
+                    <img class="app-icon" src="settings.svg">
+                </button>
 
-        <button id="testButton">
-            Test App
-        </button>
+                <button id="testButton">
+                    Test App
+                </button>
 
-        <button id="browserbutton">
-            <img class="app-icon" src="browser.svg">
-        </button>
-    </div>
-    <p id="systemClock"></p>
-
-</div>
-<div class="app-window" id="settingsWindow">
-
-    <div class="window-titlebar">
-
-        <div class="window-controls">
-            <button id="closeSettings">x</button>
-            <button id="minimizeSettings">-</button>
-            <button id="maximizeSettings">□</button>
-        </div>
-        
-        <h2>Settings</h2>
-
-    </div>
-
-    <div class="window-content">
-        <p>Welcome to settings</p>
-    </div>
-
-    <div class="resize-handle resize-se"></div>
-    <div class="resize-n"></div>
-    <div class="resize-s"></div>
-    <div class="resize-e"></div>
-    <div class="resize-w"></div>
-    <div class="resize-ne"></div>
-    <div class="resize-nw"></div>
-    <div class="resize-sw"></div>
-</div>
-
-<div class="app-window" id="testWindow">
-
-        <div class="window-titlebar">
-
-            <div class="window-controls">
-            <button id="closeTest">x</button>
-            <button id="minimizeTest">-</button>
-            <button id="maximizeTest">□</button>
+                <button id="browserbutton">
+                    <img class="app-icon" src="browser.svg">
+                </button>
+            </div>
+            <p id="systemClock"></p>
         </div>
 
-        <h2>Test App</h2>
-    </div>
+        <div class="app-window" id="settingsWindow">
+            <div class="window-titlebar">
+                <div class="window-controls">
+                    <button id="closeSettings">x</button>
+                    <button id="minimizeSettings">-</button>
+                    <button id="maximizeSettings">□</button>
+                </div>
+                <h2>Settings</h2>
+            </div>
+            <div class="window-content">
+                <p>Welcome to settings</p>
+            </div>
+            <div class="resize-handle resize-se"></div>
+            <div class="resize-n"></div>
+            <div class="resize-s"></div>
+            <div class="resize-e"></div>
+            <div class="resize-w"></div>
+            <div class="resize-ne"></div>
+            <div class="resize-nw"></div>
+            <div class="resize-sw"></div>
+        </div>
 
-    <div class="window-content">
-        <p>Hello from Test App!</p>
-    </div>
+        <div class="app-window" id="testWindow">
+            <div class="window-titlebar">
+                <div class="window-controls">
+                    <button id="closeTest">x</button>
+                    <button id="minimizeTest">-</button>
+                    <button id="maximizeTest">□</button>
+                </div>
+                <h2>Test App</h2>
+            </div>
+            <div class="window-content">
+                <p>Hello from Test App!</p>
+            </div>
+            <div class="resize-handle resize-se"></div>
+            <div class="resize-n"></div>
+            <div class="resize-s"></div>
+            <div class="resize-e"></div>
+            <div class="resize-w"></div>
+            <div class="resize-ne"></div>
+            <div class="resize-nw"></div>
+            <div class="resize-sw"></div>
+        </div>
 
-    <div class="resize-handle resize-se"></div>
-    <div class="resize-n"></div>
-    <div class="resize-s"></div>
-    <div class="resize-e"></div>
-    <div class="resize-w"></div>
-    <div class="resize-ne"></div>
-    <div class="resize-nw"></div>
-    <div class="resize-sw"></div>
+        <div class="app-window" id="filesWindow">
+            <div class="window-titlebar">
+                <div class="window-controls">
+                    <button id="closeFiles">x</button>
+                    <button id="minimizeFiles">-</button>
+                    <button id="maximizeFiles">□</button>
+                </div>
+                <h2>Files</h2>
+            </div>
 
-</div>
+            <div class="window-content files-content">
+                <svg xmlns="http://w3.org" style="display: none;">
+                    <symbol id="folderIcon" viewBox="0 0 24 24">
+                        <path
+                            d="M3 6.5A2.5 2.5 0 0 1 5.5 4H10l2 2h6.5A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"
+                            fill="#E5AD45"
+                            stroke="#F2C66D"
+                            stroke-width="1"
+                            stroke-linejoin="round"
+                        />
+                        <path
+                            d="M3.5 9h17"
+                            stroke="#F8D58B"
+                            stroke-width="1"
+                        />
+                    </symbol>
+                </svg>
+                
+                <div class="files-toolbar">
+                    <div class="navigation-buttons">
+                        <button id="backButton">←</button>
+                        <button id="forwardButton">→</button>
+                    </div>
+                    <input type="text" id="filesSearch" placeholder="Search files and folder...">
+                    <div class="view-buttons">
+                        <button id="gridViewButton">Grid</button>
+                        <button id="listViewButton">List</button>
+                    </div>
+                </div>
 
-<div id="startMenu" class="start-menu">
-        <h1>Apps</h1>
-        <h2>Settings</h2>
-        <h3>Files</h3>
-    </div>
+                <div class="files-layout">
+                    <aside class="files-sidebar">
+                        <h3>Locations</h3>
+                        <button class="folder-location" data-location="Home">Home</button>
+                        <button class="folder-location" data-location="Desktop">Desktop</button>
+                        <button class="folder-location" data-location="Documents">Documents</button>
+                        <button class="folder-location" data-location="Downloads">Downloads</button>
+                        <button class="folder-location" data-location="Pictures">Pictures</button>
+                        <button class="folder-location" data-location="Projects">Projects</button>
+                    </aside>
 
-    <h1>Welcome to GT desktop</h1>
-    <p>Your workspace. Your rule.</p>
+                    <section class="files-main">
+                        <div class="files-header">
+                            <h3 id="currentLocation">Home</h3>
+                            <div class="files-actions">
+                                <button id="newFolderButton">+ New Folder</button>
+                                <button id="renameFolderButton">Rename</button>
+                                <button id="deleteFolderButton">Delete</button>
+                            </div>
+                        </div>
 
-</main>    
+                        <div class="files-grid" id="filesGrid">
+                            <div class="file-item" data-name="Documents">
+                                <div class="file-icon">
+                                    <svg class="folder-svg"><use href="#folderIcon"></use></svg>
+                                </div>
+                                <p>Documents</p>
+                            </div>
+                            <div class="file-item" data-name="Pictures">
+                                <div class="file-icon">
+                                    <svg class="folder-svg"><use href="#folderIcon"></use></svg>
+                                </div>
+                                <p>Pictures</p>
+                            </div>
+                            <div class="file-item" data-name="Downloads">
+                                <div class="file-icon">
+                                    <svg class="folder-svg"><use href="#folderIcon"></use></svg>
+                                </div>
+                                <p>Downloads</p>
+                            </div>
+                            <div class="file-item" data-name="Projects">
+                                <div class="file-icon">
+                                    <svg class="folder-svg"><use href="#folderIcon"></use></svg>
+                                </div>
+                                <p>Projects</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
 
-<script src="script.js?v=3"></script>
+            <div class="resize-handle resize-se"></div>
+            <div class="resize-n"></div>
+            <div class="resize-s"></div>
+            <div class="resize-e"></div>
+            <div class="resize-w"></div>
+            <div class="resize-ne"></div>
+            <div class="resize-nw"></div>
+            <div class="resize-sw"></div>
+        </div>
+
+        <div id="startMenu" class="start-menu">
+            <h1>Apps</h1>
+            <h2>Settings</h2>
+            <h3>Files</h3>
+        </div>
+
+        <h1>Welcome to GT desktop</h1>
+        <p>Your workspace. Your rule.</p>
+    </main>  
+
+    <script src="script.js"></script>
 </body>
 </html>
-

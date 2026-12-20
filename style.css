@@ -5,26 +5,29 @@
     box-sizing: border-box;
 }
 
-body {
-    width: 100%;
-    min-height: 100vh;
+html, body {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh; /* Ensures zero gap on iPadOS Safari */
+    overflow: hidden;
     background: linear-gradient(135deg, #0e2348, #101827, #17243a);
     color: white;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.desktop {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
     gap: 12px;
-}
-
-.desktop {
-    position: relative;
-    width: 100%;
-    height: 100vh;
-    overflow: hidden;
-    user-select: none;
-    -webkit-user-select: none;
 }
 
 .desktop h1 {
@@ -204,11 +207,11 @@ body {
 /* MAXIMIZE */
 
 .app-window.maximized {
-    width: 100%;
-    height: calc(100% - 60px);
-    top: 0;
-    left: 0;
-    transform: none;
+    width: 100% !important; 
+    height: 100% !important;
+    top: 0 !important;
+    left: 0 !important;
+    transform: none !important;
 }
 
 /* WINDOW TITLEBAR */
@@ -259,17 +262,20 @@ body {
 }
 
 #closeSettings,
-#closeTest {
+#closeTest,
+#closeFiles {
     background: #ff5f57;
 }
 
 #minimizeSettings,
-#minimizeTest {
+#minimizeTest,
+#minimizeFiles {
     background: #febc2e;
 }
 
 #maximizeSettings,
-#maximizeTest {
+#maximizeTest,
+#maximizeFiles {
     background: #28c840;
 }
 
@@ -360,4 +366,207 @@ body {
 
 .app-window.is-interacting {
     transition: none;
+}
+
+.files-content {
+    padding: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: white;
+}
+
+.files-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: #182438;
+    border-bottom: 1px solid #3b465a;
+}
+
+.navigation-buttons, .view-buttons {
+    display: flex;
+    gap: 6px;
+}
+
+.files-toolbar button{
+    background: #293a52;
+    color: white;
+    border: 1px solid #3b465a;
+    border-radius: 6px;
+    padding: 7px 10px;
+    cursor: pointer;
+}
+
+.files-toolbar input {
+    flex: 1;
+    min-width: 0;
+    padding: 9px;
+    background: #101b2b;
+    color: white;
+    border: 1px solid #3b465a;
+    border-radius: 6px;
+}
+
+.files-layout {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+
+.files-sidebar {
+    width: 155px;
+    padding: 15px 10px;
+    background: #141f30;
+    border-right: 1px solid #3b465a;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.files-sidebar h3 {
+    margin: 0 0 10px;
+}
+
+.folder-location {
+    padding: 9px;
+    text-align: left;
+    background: transparent;
+    color: #cbd5e1;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.folder-location:hover {
+    background: #293a52;
+}
+
+.files-main {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    overflow: auto;
+}
+
+.files-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.files-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.files-actions button {
+    background: transparent;
+    color: #cbd5e1;
+    border: 1px solid transparent;
+    padding: 6px 8px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.files-actions button:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+}
+
+.files-header h3 {
+    margin: 0;
+}
+
+#newFolderButton {
+    padding: 8p 12px;
+    background: #2878d0;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.files-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 15px;
+}
+
+.file-item {
+    padding: 15px 8px;
+    text-align: center;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.file-item.selected {
+    background: rgba(59, 130, 246, 0.18);
+    border-color: #3b82f6;
+}
+
+.files-grid.list-view {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.files-grid.list-view .file-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.files-grid.list-view .file-icon {
+    width: 30px;
+    height: 30px;
+}
+
+.files-grid.list-view .folder-svg {
+    width: 100%;
+    height: 100%;
+}
+
+.file-item:hover {
+    background: #293a52;
+    border-color: #3b465a;
+}
+
+.file-icon {
+    font-size: 34px;
+    margin-bottom: 8px;
+}
+
+.file-icon p {
+    margin: 0;
+    font-size: 13px;
+}
+
+.folder-svg {
+    width: 54px;
+    height: 54px;
+    display: block;
+    margin: 0 auto;
+}
+
+.desktop.has-maximized-window .taskbar {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.view-buttons button.active-view {
+    background: #3b82f6;
+    color: white;
+    border-color: #3b82f6;
 }
